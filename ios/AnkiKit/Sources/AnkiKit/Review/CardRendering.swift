@@ -97,11 +97,11 @@ public enum CardHTML {
         <style>
         :root { color-scheme: \(nightMode ? "dark" : "light"); }
         html { -webkit-text-size-adjust: 100%; }
-        body { margin: 0; padding: 20px 16px 120px; overflow-wrap: break-word; }
+        body { margin: 0; padding: 24px 20px; overflow-wrap: break-word; }
         img { max-width: 100%; height: auto; }
         /* Beats the template's plain `.card` colours but loses to its own
            `.nightMode.card` / `.night_mode` rules, which come later. */
-        body.nightMode { background-color: #2c2c2c; color: #eeeeee; }
+        body.nightMode { background-color: transparent; color: #fafafa; }
         .replay-button { display: inline-block; color: inherit; text-decoration: none; vertical-align: middle; }
         hr#answer { opacity: 0.4; }
         </style>

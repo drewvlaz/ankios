@@ -17,7 +17,11 @@ public struct DeckNode: Identifiable, Hashable, Sendable {
     /// For `OutlineGroup` / `List(children:)`, which want nil for leaves.
     public var childrenOrNil: [DeckNode]? { children.isEmpty ? nil : children }
 
-    public var hasDueCards: Bool { newCount + learnCount + reviewCount > 0 }
+    public var counts: QueueCounts {
+        QueueCounts(new: newCount, learning: learnCount, review: reviewCount)
+    }
+
+    public var hasDueCards: Bool { counts.total > 0 }
 
     init(_ node: Anki_Decks_DeckTreeNode) {
         id = node.deckID

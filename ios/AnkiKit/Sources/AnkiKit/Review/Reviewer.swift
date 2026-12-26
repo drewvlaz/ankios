@@ -18,7 +18,17 @@ public struct QueueCounts: Sendable, Equatable {
     public var learning: Int
     public var review: Int
 
-    public enum Queue: Sendable { case new, learning, review }
+    public enum Queue: CaseIterable, Sendable { case new, learning, review }
+
+    public var total: Int { new + learning + review }
+
+    public subscript(queue: Queue) -> Int {
+        switch queue {
+        case .new: new
+        case .learning: learning
+        case .review: review
+        }
+    }
 
     public init(new: Int, learning: Int, review: Int) {
         self.new = new

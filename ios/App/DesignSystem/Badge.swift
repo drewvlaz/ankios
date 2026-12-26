@@ -1,0 +1,26 @@
+import SwiftUI
+
+struct Badge: View {
+    let text: String
+    /// Nil for a neutral badge.
+    var tint: Color?
+
+    var body: some View {
+        Text(text)
+            .font(.caption.weight(.medium).monospacedDigit())
+            .foregroundStyle(tint ?? .textSecondary)
+            .lineLimit(1)
+            .padding(.horizontal, Spacing.small)
+            .padding(.vertical, 3)
+            .background(tint?.opacity(0.12) ?? .surfaceMuted, in: Capsule())
+    }
+}
+
+#Preview {
+    HStack {
+        Badge(text: "12 new", tint: .statusNew)
+        Badge(text: "3 learning", tint: .statusLearning)
+        Badge(text: "40 review")
+    }
+    .screenBackground()
+}

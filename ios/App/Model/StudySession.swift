@@ -16,10 +16,13 @@ final class StudySession {
     }
 
     private(set) var state: State = .loading
-    private(set) var counts = QueueCounts(new: 0, learning: 0, review: 0)
+    private(set) var counts = QueueCounts(new: 0, learning: 0, review: 0) {
+        didSet { peakRemaining = max(peakRemaining, counts.total) }
+    }
     private(set) var canUndo = false
 
     private let reviewer: Reviewer
+    private var peakRemaining = 0
     private var shownAt = Date()
     private var isBusy = false
 
@@ -32,6 +35,19 @@ final class StudySession {
         case let .question(card), let .answer(card): card
         default: nil
         }
+    }
+
+    var visibleSide: RenderedSide? {
+        switch state {
+        case let .question(card): card.question
+        case let .answer(card): card.answer
+        default: nil
+        }
+    }
+
+    /// Fraction of the session's cards that are done, from 0 to 1.
+    var progress: Double {
+        peakRemaining == 0 ? 0 : 1 - Double(counts.total) / Double(peakRemaining)
     }
 
     func start() async {

@@ -30,12 +30,14 @@ struct RootView: View {
         switch model.phase {
         case .starting:
             ProgressView("Opening collection…")
+                .screenBackground()
         case let .failed(message):
             ContentUnavailableView(
                 "Couldn't open your collection",
                 systemImage: "exclamationmark.triangle",
                 description: Text(message)
             )
+            .screenBackground()
         case .ready:
             if model.credentials == nil && !skippedLogin {
                 // First run: lead with login, since that's how existing decks arrive.
