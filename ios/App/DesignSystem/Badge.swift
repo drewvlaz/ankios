@@ -3,7 +3,7 @@ import SwiftUI
 struct Badge: View {
     let text: String
     /// Nil for a neutral badge.
-    var tint: Color?
+    var tint: ThemeColor?
 
     var body: some View {
         Text(text)
@@ -12,7 +12,13 @@ struct Badge: View {
             .lineLimit(1)
             .padding(.horizontal, Spacing.small)
             .padding(.vertical, 3)
-            .background(tint?.opacity(0.12) ?? .surfaceMuted, in: Capsule())
+            .background {
+                if let tint {
+                    Capsule().fill(tint.opacity(0.12))
+                } else {
+                    Capsule().fill(.surfaceMuted)
+                }
+            }
     }
 }
 

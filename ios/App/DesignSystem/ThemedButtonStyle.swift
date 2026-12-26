@@ -27,19 +27,19 @@ struct ThemedButtonStyle: ButtonStyle {
             .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
     }
 
-    private var foreground: Color {
+    private var foreground: AnyShapeStyle {
         switch variant {
-        case .primary: .onAccent
-        case .outline: .textPrimary
-        case .ghost: .textSecondary
+        case .primary: AnyShapeStyle(.onAction)
+        case .outline: AnyShapeStyle(.textPrimary)
+        case .ghost: AnyShapeStyle(.textSecondary)
         }
     }
 
-    private var background: Color {
+    private var background: AnyShapeStyle {
         switch variant {
-        case .primary: .accentColor
-        case .outline: .surface
-        case .ghost: .clear
+        case .primary: AnyShapeStyle(.action)
+        case .outline: AnyShapeStyle(.surface)
+        case .ghost: AnyShapeStyle(.clear)
         }
     }
 }

@@ -47,4 +47,22 @@ final class AnkiKitTests: XCTestCase {
         XCTAssertFalse(html.contains("[[type:"), html)
         XCTAssertFalse(html.contains("[anki:play"), html)
     }
+
+    func testOnlyStockTemplateColorsAreThemed() {
+        XCTAssertTrue(CardHTML.usesStockColors(""))
+        XCTAssertTrue(CardHTML.usesStockColors(".card {\n font-size: 20px;\n color: black;\n background-color: white;\n}\n"))
+        XCTAssertFalse(CardHTML.usesStockColors(".card { color: black; background-color: #fdf6e3; }"))
+        XCTAssertFalse(CardHTML.usesStockColors(".card { color: navy }"))
+        XCTAssertFalse(CardHTML.usesStockColors(".card { background: url(\"_paper.jpg\"); }"))
+    }
+
+    func testThemeColorDoesNotReplaceCustomTemplateColorsInLightMode() {
+        func document(css: String, nightMode: Bool) -> String {
+            CardHTML.document(body: "", css: css, ordinal: 0, nightMode: nightMode, textColor: "#123456", mediaBaseURL: "x://")
+        }
+        let custom = ".card { background-color: beige; }"
+        XCTAssertFalse(document(css: custom, nightMode: false).contains("#123456"))
+        XCTAssertTrue(document(css: custom, nightMode: true).contains("#123456"))
+        XCTAssertTrue(document(css: "", nightMode: false).contains("#123456"))
+    }
 }

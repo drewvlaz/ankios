@@ -106,7 +106,7 @@ struct LoginView: View {
                 .padding(.top, Spacing.medium)
             }
             .font(.subheadline)
-            .tint(.textSecondary)
+            .tint(ThemeColor(\.textSecondary))
         }
     }
 
@@ -118,7 +118,7 @@ struct LoginView: View {
                 Text("Log In")
                     .opacity(isWorking ? 0 : 1)
                     .overlay {
-                        if isWorking { ProgressView().tint(.onAccent) }
+                        if isWorking { ProgressView().tint(ThemeColor(\.onAction)) }
                     }
                     .frame(maxWidth: .infinity)
             }

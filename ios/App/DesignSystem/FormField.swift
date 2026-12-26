@@ -25,7 +25,7 @@ struct FormField<Input: View>: View {
                 .frame(minHeight: 48)
                 .background(.surface, in: shape)
                 .overlay {
-                    shape.strokeBorder(isFocused ? Color.textSecondary : .hairline, lineWidth: isFocused ? 2 : 1)
+                    shape.strokeBorder(isFocused ? .textSecondary : .hairline, lineWidth: isFocused ? 2 : 1)
                 }
                 .contentShape(shape)
                 .onTapGesture { isFocused = true }

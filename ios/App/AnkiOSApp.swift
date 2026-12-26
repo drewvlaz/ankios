@@ -9,6 +9,7 @@ struct AnkiOSApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .themedFromSettings()
                 .environment(model)
                 .task { await model.start() }
         }

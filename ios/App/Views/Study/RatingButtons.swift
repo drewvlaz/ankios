@@ -45,7 +45,7 @@ private extension Rating {
         }
     }
 
-    var color: Color {
+    var color: ThemeColor {
         switch self {
         case .again: .destructive
         case .hard: .statusWarning

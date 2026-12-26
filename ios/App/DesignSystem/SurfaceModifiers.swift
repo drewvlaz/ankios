@@ -18,6 +18,6 @@ extension View {
 
     func screenBackground() -> some View {
         frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.canvas.ignoresSafeArea())
+            .background(.canvas, ignoresSafeAreaEdges: .all)
     }
 }

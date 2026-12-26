@@ -5,6 +5,8 @@ struct StudyView: View {
     let deck: DeckNode
 
     @Environment(AppModel.self) private var model
+    @Environment(\.self) private var environment
+    @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dismiss) private var dismiss
     @State private var session: StudySession?
@@ -91,6 +93,7 @@ struct StudyView: View {
                 css: card.css,
                 ordinal: card.ordinal,
                 nightMode: colorScheme == .dark,
+                textColor: theme.palette(for: colorScheme).textPrimary.resolve(in: environment).cssHex,
                 mediaBaseURL: MediaSchemeHandler.baseURL
             ),
             mediaFolder: model.paths.mediaFolder,

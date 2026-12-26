@@ -81,9 +81,37 @@ public enum CardHTML {
 
     private static let playIcon = #"<svg class="playImage" viewBox="0 0 64 64" width="40" height="40"><circle cx="32" cy="32" r="29" fill="currentColor" opacity="0.15"/><path d="M26 20 L46 32 L26 44 Z" fill="currentColor"/></svg>"#
 
+    /// Whether the `.card` rule is black on white, as in Anki's built-in templates.
+    static func usesStockColors(_ css: String) -> Bool {
+        guard let rule = css.firstMatch(of: #/(?:^|[\s},])\.card\s*\{([^}]*)\}/#) else { return true }
+        return rule.output.1.split(separator: ";").allSatisfy { declaration in
+            let parts = declaration.split(separator: ":", maxSplits: 1)
+                .map { $0.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
+            guard parts.count == 2 else { return true }
+            switch parts[0] {
+            case "color": return ["black", "#000", "#000000"].contains(parts[1])
+            case "background", "background-color": return ["white", "#fff", "#ffffff"].contains(parts[1])
+            default: return true
+            }
+        }
+    }
+
     /// A full document for a web view. `mediaBaseURL` is where relative
     /// `<img src="...">` resolve; the app serves it from the media folder.
-    public static func document(body: String, css: String, ordinal: Int, nightMode: Bool, mediaBaseURL: String) -> String {
+    ///
+    /// `textColor` is a CSS color. It applies with a transparent background in
+    /// night mode, and in light mode when the template has no colors of its own.
+    public static func document(
+        body: String,
+        css: String,
+        ordinal: Int,
+        nightMode: Bool,
+        textColor: String,
+        mediaBaseURL: String
+    ) -> String {
+        let themeRule = nightMode || usesStockColors(css)
+            ? "body.card { background-color: transparent; color: \(textColor); }"
+            : ""
         // "mobile"/"iphone" match what AnkiMobile sets, so templates that already
         // special-case it keep working.
         let bodyClasses = ["card", "card\(ordinal + 1)", "mobile", "iphone"] + (nightMode ? ["nightMode", "night_mode"] : [])
@@ -101,7 +129,7 @@ public enum CardHTML {
         img { max-width: 100%; height: auto; }
         /* Beats the template's plain `.card` colours but loses to its own
            `.nightMode.card` / `.night_mode` rules, which come later. */
-        body.nightMode { background-color: transparent; color: #fafafa; }
+        \(themeRule)
         .replay-button { display: inline-block; color: inherit; text-decoration: none; vertical-align: middle; }
         hr#answer { opacity: 0.4; }
         </style>

@@ -10,7 +10,7 @@ extension QueueCounts.Queue {
         }
     }
 
-    var color: Color {
+    var color: ThemeColor {
         switch self {
         case .new: .statusNew
         case .learning: .statusLearning

@@ -4,6 +4,8 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.theme) private var theme
+    @AppStorage(ThemeSettings.appearanceKey) private var appearance = Appearance.system
     @State private var showingLogin = false
     @State private var checkResult: String?
     @State private var isChecking = false
@@ -12,6 +14,18 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Group {
+                    Section("Appearance") {
+                        Picker("Mode", selection: $appearance) {
+                            ForEach(Appearance.allCases) { Text($0.label).tag($0) }
+                        }
+                        .pickerStyle(.segmented)
+                        NavigationLink {
+                            ThemePicker()
+                        } label: {
+                            LabeledContent("Theme", value: theme.name)
+                        }
+                    }
+
                     Section("Sync") {
                         if let creds = model.credentials {
                             LabeledContent("Account", value: creds.username)
@@ -53,7 +67,7 @@ struct SettingsView: View {
                         }
                     }
                 }
-                .listRowBackground(Color.surface)
+                .listRowBackground(Rectangle().fill(.surface))
             }
             .scrollContentBackground(.hidden)
             .background(.canvas)
