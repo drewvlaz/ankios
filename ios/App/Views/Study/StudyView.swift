@@ -53,7 +53,7 @@ struct StudyView: View {
         }
         .task {
             guard session == nil, let backend = model.backend else { return }
-            let session = StudySession(backend: backend, deckID: deck.id)
+            let session = StudySession(backend: backend, deck: deck)
             self.session = session
             await session.start()
         }

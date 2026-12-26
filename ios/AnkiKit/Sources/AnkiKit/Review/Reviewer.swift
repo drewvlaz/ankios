@@ -93,6 +93,16 @@ public struct Reviewer: Sendable {
         return (try await prepare(top), counts)
     }
 
+    /// Number of cards in the selected deck and its subdecks that were answered
+    /// today and aren't due again yet. Resets when Anki's day rolls over.
+    ///
+    /// Always 0 for filtered decks, because answered cards leave the deck.
+    public func finishedTodayCount() async throws -> Int {
+        var request = Anki_Search_SearchRequest()
+        request.search = "deck:current rated:1 -is:due"
+        return try await backend.searchCards(request).ids.count
+    }
+
     public func answer(_ card: ReviewCard, rating: Rating, timeTaken: TimeInterval, answeredAt: Date = Date()) async throws {
         var answer = Anki_Scheduler_CardAnswer()
         answer.cardID = card.card.id

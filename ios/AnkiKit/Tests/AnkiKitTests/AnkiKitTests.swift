@@ -65,4 +65,46 @@ final class AnkiKitTests: XCTestCase {
         XCTAssertTrue(document(css: custom, nightMode: true).contains("#123456"))
         XCTAssertTrue(document(css: "", nightMode: false).contains("#123456"))
     }
+
+    func testFinishedTodaySurvivesReenteringTheDeck() async throws {
+        let backend = try AnkiBackend(preferredLanguages: ["en"])
+        try await backend.openCollection(at: CollectionPaths(folder: folder))
+        var name = Anki_Generic_String()
+        name.val = "Basic"
+        let notetype = try await backend.getNotetypeIdByName(name)
+        for front in ["one", "two", "three"] {
+            var request = Anki_Notes_AddNoteRequest()
+            request.note = try await backend.newNote(notetype)
+            request.note.fields = [front, "back"]
+            request.deckID = AnkiBackend.defaultDeckID
+            _ = try await backend.addNote(request)
+        }
+
+        func enterDeck() async throws -> Reviewer {
+            let reviewer = Reviewer(backend: backend, deckID: AnkiBackend.defaultDeckID)
+            try await reviewer.start()
+            return reviewer
+        }
+        func answerNext(_ reviewer: Reviewer, _ rating: Rating) async throws {
+            let next = try await reviewer.nextCard()
+            try await reviewer.answer(XCTUnwrap(next.card), rating: rating, timeTaken: 1)
+        }
+
+        let first = try await enterDeck()
+        var finished = try await first.finishedTodayCount()
+        XCTAssertEqual(finished, 0)
+        try await answerNext(first, .easy)
+        try await answerNext(first, .again)
+
+        let second = try await enterDeck()
+        finished = try await second.finishedTodayCount()
+        XCTAssertEqual(finished, 1, "a card still being learned isn't finished")
+
+        try await second.undo()
+        try await second.undo()
+        finished = try await second.finishedTodayCount()
+        XCTAssertEqual(finished, 0)
+
+        try await backend.closeCollection()
+    }
 }

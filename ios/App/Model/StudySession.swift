@@ -22,12 +22,15 @@ final class StudySession {
     private(set) var canUndo = false
 
     private let reviewer: Reviewer
+    private let isFilteredDeck: Bool
+    private var finishedToday = 0
     private var peakRemaining = 0
     private var shownAt = Date()
     private var isBusy = false
 
-    init(backend: AnkiBackend, deckID: Int64) {
-        reviewer = Reviewer(backend: backend, deckID: deckID)
+    init(backend: AnkiBackend, deck: DeckNode) {
+        reviewer = Reviewer(backend: backend, deckID: deck.id)
+        isFilteredDeck = deck.isFiltered
     }
 
     var currentCard: ReviewCard? {
@@ -45,9 +48,11 @@ final class StudySession {
         }
     }
 
-    /// Fraction of the session's cards that are done, from 0 to 1.
+    /// Fraction of today's cards that are done, from 0 to 1. Filtered decks
+    /// have no daily total, so theirs covers only this session.
     var progress: Double {
-        peakRemaining == 0 ? 0 : 1 - Double(counts.total) / Double(peakRemaining)
+        let total = isFilteredDeck ? peakRemaining : finishedToday + counts.total
+        return total == 0 ? 0 : 1 - Double(counts.total) / Double(total)
     }
 
     func start() async {
@@ -108,6 +113,7 @@ final class StudySession {
     private func loadNext() async {
         do {
             let next = try await reviewer.nextCard()
+            finishedToday = try await reviewer.finishedTodayCount()
             counts = next.counts
             if let card = next.card {
                 shownAt = Date()

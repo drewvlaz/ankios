@@ -10,7 +10,7 @@ struct StudyHeader: View {
         VStack(spacing: Spacing.medium) {
             ProgressView(value: progress)
                 .animation(.snappy, value: progress)
-                .accessibilityLabel("Session progress")
+                .accessibilityLabel("Today's progress")
             HStack(spacing: Spacing.small) {
                 ForEach(QueueCounts.Queue.allCases, id: \.self) { queue in
                     Badge(
