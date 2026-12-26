@@ -107,6 +107,7 @@ public enum CardHTML {
         ordinal: Int,
         nightMode: Bool,
         textColor: String,
+        textSizePercent: Int = 100,
         mediaBaseURL: String
     ) -> String {
         let themeRule = nightMode || usesStockColors(css)
@@ -124,7 +125,7 @@ public enum CardHTML {
         <base href="\(mediaBaseURL)">
         <style>
         :root { color-scheme: \(nightMode ? "dark" : "light"); }
-        html { -webkit-text-size-adjust: 100%; }
+        html { -webkit-text-size-adjust: \(textSizePercent)%; }
         body { margin: 0; padding: 24px 20px; overflow-wrap: break-word; }
         img { max-width: 100%; height: auto; }
         /* Beats the template's plain `.card` colours but loses to its own

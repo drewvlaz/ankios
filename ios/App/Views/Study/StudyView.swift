@@ -9,6 +9,7 @@ struct StudyView: View {
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dismiss) private var dismiss
+    @AppStorage(CardTextSize.settingsKey) private var cardTextSize = CardTextSize.defaultPercent
     @State private var session: StudySession?
     @State private var audio = AudioPlayer()
 
@@ -94,6 +95,7 @@ struct StudyView: View {
                 ordinal: card.ordinal,
                 nightMode: colorScheme == .dark,
                 textColor: theme.palette(for: colorScheme).textPrimary.resolve(in: environment).cssHex,
+                textSizePercent: cardTextSize,
                 mediaBaseURL: MediaSchemeHandler.baseURL
             ),
             mediaFolder: model.paths.mediaFolder,

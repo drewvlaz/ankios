@@ -6,6 +6,7 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.theme) private var theme
     @AppStorage(ThemeSettings.appearanceKey) private var appearance = Appearance.system
+    @AppStorage(CardTextSize.settingsKey) private var cardTextSize = CardTextSize.defaultPercent
     @State private var showingLogin = false
     @State private var checkResult: String?
     @State private var isChecking = false
@@ -24,6 +25,18 @@ struct SettingsView: View {
                         } label: {
                             LabeledContent("Theme", value: theme.name)
                         }
+                        Stepper(
+                            value: $cardTextSize,
+                            in: CardTextSize.percentRange,
+                            step: CardTextSize.step
+                        ) {
+                            LabeledContent("Card text size", value: "\(cardTextSize)%")
+                        }
+                        Text("Sample card text")
+                            .font(.custom("Arial", fixedSize: 20 * CGFloat(cardTextSize) / 100))
+                            .foregroundStyle(.textPrimary)
+                            .frame(maxWidth: .infinity)
+                            .accessibilityHidden(true)
                     }
 
                     Section("Sync") {
