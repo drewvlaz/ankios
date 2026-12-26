@@ -18,7 +18,7 @@ ios/AnkiKit/          Swift package: backend wrapper + domain layer (no UIKit)
   Generated/            AnkiBackend+Services.swift (committed), Protos/ (generated)
 ios/App/              SwiftUI app
 ios/project.yml       XcodeGen spec for the app target
-scripts/              bootstrap / build-rust / gen-swift
+scripts/              bootstrap / build-rust / gen-swift / install-device
 ```
 
 ### How a call flows
@@ -47,6 +47,16 @@ git clone --recurse-submodules <this repo>
 scripts/bootstrap.sh          # submodules, generated Swift, Rust XCFramework, Xcode project
 open ios/AnkiOS.xcodeproj     # set your signing team, run on a device or simulator
 ```
+
+To build and install on a connected iPhone or iPad:
+
+```sh
+export DEVELOPMENT_TEAM=<your team ID>   # Xcode > Settings > Accounts
+make install                             # DEVICE=<udid> if several are connected
+```
+
+With a free Apple account the app stops opening after 7 days. Run
+`make install` again to renew it; your collection is kept.
 
 The first Rust build takes several minutes. After changing Rust code, run
 `scripts/build-rust.sh` (pass `debug` for faster builds). After bumping Anki,
