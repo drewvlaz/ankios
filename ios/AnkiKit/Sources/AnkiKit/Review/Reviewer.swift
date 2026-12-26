@@ -19,6 +19,12 @@ public struct QueueCounts: Sendable, Equatable {
     public var review: Int
 
     public enum Queue: Sendable { case new, learning, review }
+
+    public init(new: Int, learning: Int, review: Int) {
+        self.new = new
+        self.learning = learning
+        self.review = review
+    }
 }
 
 /// A card ready to show: rendered HTML for both sides plus the scheduling data
