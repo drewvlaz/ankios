@@ -62,6 +62,14 @@ The first Rust build takes several minutes. After changing Rust code, run
 `scripts/build-rust.sh` (pass `debug` for faster builds). After bumping Anki,
 run `scripts/gen-swift.sh`.
 
+To edit the Swift code outside Xcode with sourcekit-lsp, run this once, and
+again after adding or removing files:
+
+```sh
+brew install xcode-build-server
+make lsp
+```
+
 The simulator slice is arm64 only (Apple Silicon Macs).
 
 ## Tests
