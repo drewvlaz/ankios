@@ -95,7 +95,7 @@ back, all against Anki's bundled sync server.
 
 ## Status
 
-Working (Rust side tested; Swift side written but not yet compiled, see below):
+Working:
 login, deck list with counts, studying with the v3 scheduler (FSRS or SM-2,
 whatever your collection uses), interval labels, undo, bury/suspend, images
 and audio from the media folder, TTS tags, night mode, sync with progress and
@@ -108,9 +108,3 @@ Not yet implemented:
 - custom scheduling JS from deck options
 - adding/editing notes, browser, deck options, statistics
 - the answer-time cap is fixed at 60s instead of read from deck options
-
-## Caveat: the Swift code hasn't been compiled yet
-
-It was written against the generated APIs (SwiftProtobuf naming rules, the
-swiftgen output), but the first build on a Mac is its first compile. Expect
-small fixes.
