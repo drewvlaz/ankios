@@ -58,16 +58,17 @@ struct DeckListView: View {
                     get: { model.pendingFullSync != nil },
                     set: { if !$0 { model.pendingFullSync = nil } }
                 ),
-                titleVisibility: .visible
-            ) {
+                titleVisibility: .visible,
+                presenting: model.pendingFullSync
+            ) { serverMediaUSN in
                 Button("Download from Server", role: .destructive) {
-                    Task { await model.resolveFullSync(.download) }
+                    Task { await model.resolveFullSync(.download, serverMediaUSN: serverMediaUSN) }
                 }
                 Button("Upload to Server", role: .destructive) {
-                    Task { await model.resolveFullSync(.upload) }
+                    Task { await model.resolveFullSync(.upload, serverMediaUSN: serverMediaUSN) }
                 }
                 Button("Cancel", role: .cancel) {}
-            } message: {
+            } message: { _ in
                 Text("Download replaces this device's collection. Upload replaces the server's copy, and other devices will need a full download.")
             }
             .alert(

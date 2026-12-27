@@ -169,14 +169,13 @@ final class AppModel {
     }
 
     /// The user chose a side after `pendingFullSync` was set.
-    func resolveFullSync(_ direction: FullSyncDirection) async {
-        guard let backend, let credentials, let usn = pendingFullSync else { return }
-        pendingFullSync = nil
+    func resolveFullSync(_ direction: FullSyncDirection, serverMediaUSN: Int32) async {
+        guard let backend, let credentials else { return }
         syncStatus = .syncing(detail: direction == .download ? "Downloading…" : "Uploading…")
         let poller = startProgressPolling(backend)
         defer { poller.cancel() }
         do {
-            try await backend.fullSync(credentials, direction: direction, serverMediaUSN: usn)
+            try await backend.fullSync(credentials, direction: direction, serverMediaUSN: serverMediaUSN)
             lastSync = Date()
             syncStatus = .idle
             watchMediaSync(backend)
